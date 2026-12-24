@@ -51,11 +51,28 @@
 
 | GitHub 综合统计 | 常用语言 |
 | :---: | :---: |
-| ![GitHub Stats](./profile/stats.svg) | ![Top Langs](./profile/top-langs.svg) |
+| ![GitHub Stats](https://raw.githubusercontent.com/CodeSnailss/CodeSnailss/output/profile/stats.svg) | ![Top Langs](https://raw.githubusercontent.com/CodeSnailss/CodeSnailss/output/profile/top-langs.svg) |
 
-**额外统计**（连续贡献、活动微线图）：
+**🔥 连续贡献（Streak）**：
+
 <p align="center">
-  <img src="https://ghstats.dev/api/mini?username=CodeSnailss&metric=streak&color=f97316" alt="Streak" />
-  <br />
-  <img src="https://ghstats.dev/api/sparkline?username=CodeSnailss&days=30&width=600" alt="Activity" />
+  <img src="https://raw.githubusercontent.com/CodeSnailss/CodeSnailss/output/profile/streak.svg" alt="GitHub Streak" />
+</p>
+
+**📈 活动微线图（Activity Graph）**：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CodeSnailss/CodeSnailss/output/profile/activity-graph.svg" alt="Activity Graph" width="100%" />
+</p>
+
+**🐍 贪吃蛇动画（Snake）**：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CodeSnailss/CodeSnailss/output/profile/github-snake-dark.svg" alt="Snake animation" />
+</p>
+
+**🏔️ 贡献可视化（季节动效）**：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CodeSnailss/CodeSnailss/output/profile/contribution-world.svg" alt="Contribution Visualizer" width="100%" />
 </p>
