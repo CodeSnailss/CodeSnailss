@@ -1,0 +1,50 @@
+# ==========================================
+# 工作流名称：显示在 Actions 页面左侧
+# ==========================================
+name: Update streak stats
+
+# ==========================================
+# 触发条件
+# ==========================================
+on:
+  schedule:
+    # 每天 UTC 3:00（北京时间 11:00）自动运行一次
+    - cron: "0 3 * * *"
+  # 允许在 Actions 页面手动触发，方便调试
+  workflow_dispatch:
+
+jobs:
+  build:
+    # 使用 GitHub 提供的最新版 Ubuntu 虚拟机
+    runs-on: ubuntu-latest
+    # 必须授予写权限，否则无法把生成的 SVG 推回仓库
+    permissions:
+      contents: write
+
+    steps:
+      # 步骤 1：拉取仓库代码
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 步骤 2：生成连续贡献卡片
+      - name: Generate streak stats
+        # 使用 DenverCoder1 的 streak-stats Action，社区中最主流的替代品
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          # 参数说明：
+          # user=${{ github.repository_owner }} 自动替换为仓库拥有者（CodeSnailss）
+          # theme=tokyonight 暗色主题，与你现有卡片保持一致
+          # disable_animations=true 关闭动画，避免部分浏览器/客户端渲染异常
+          options: user=${{ github.repository_owner }}&theme=tokyonight&disable_animations=true
+          # 生成的 SVG 保存到仓库的 profile/streak.svg
+          path: profile/streak.svg
+
+      # 步骤 3：把新生成的图片提交并推送回仓库
+      - name: Commit streak stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/streak.svg
+          # || exit 0：如果数据没变化导致 commit 失败，不报错，静默跳过
+          git commit -m "Update streak stats" || exit 0
+          git push
