@@ -1,0 +1,87 @@
+# ==========================================
+# 工作流名称：会显示在仓库的 Actions 页面左侧列表中
+# ==========================================
+name: Update README cards
+
+# ==========================================
+# 触发条件：决定这个工作流什么时候自动运行
+# ==========================================
+on:
+  schedule:
+    # 定时任务（注意：这里使用的是 UTC 时间）
+    # "0 0 * * *" 表示每天 UTC 0:00（即北京时间早上 8:00）运行一次
+    # 格式依次为：分 时 日 月 星期
+    - cron: "0 0 * * *"
+  # 允许你在 Actions 页面手动点击 "Run workflow" 按钮立刻触发一次（方便调试）
+  workflow_dispatch:
+
+# ==========================================
+# 任务定义：一个工作流可以包含多个 job
+# ==========================================
+jobs:
+  # 任务 ID（可自定义名称，这里叫 build）
+  build:
+    # 指定运行环境：使用 GitHub 提供的最新版 Ubuntu 虚拟机
+    runs-on: ubuntu-latest
+
+    # 权限设置：必须开启写权限，否则最后一步无法把生成的图片提交回你的仓库
+    permissions:
+      contents: write
+
+    # ==========================================
+    # 具体执行步骤：从上到下按顺序执行
+    # ==========================================
+    steps:
+      # 步骤 1：把当前仓库的代码拉取到虚拟机里
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 步骤 2：生成“GitHub 综合统计”卡片
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          # 卡片类型：stats 表示综合统计（提交数、Star、PR 等）
+          card: stats
+          # 传给统计服务的参数：
+          # username=${{ github.repository_owner }} 会自动替换成你的用户名（CodeSnailss）
+          # show_icons=true 显示图标
+          # theme=tokyonight 使用暗色主题（和你之前的一致，可改成 dark、radical 等）
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight
+          # 生成的 SVG 图片保存到仓库的 profile/stats.svg
+          path: profile/stats.svg
+          # GitHub 自动提供的临时令牌，用来读取你的 GitHub 数据，无需自己配置
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 步骤 3：生成“常用编程语言”卡片
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          # 卡片类型：top-langs 表示最常用的语言占比
+          card: top-langs
+          # 参数说明：
+          # layout=compact 使用紧凑布局
+          # langs_count=6 最多显示 6 种语言
+          # theme=tokyonight 暗色主题
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=tokyonight
+          # 生成后的图片保存路径
+          path: profile/top-langs.svg
+          # 访问令牌
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 步骤 4：将新生成的图片提交并推送到仓库
+      - name: Commit cards
+        run: |
+          # 配置 Git 提交者信息（使用 GitHub Actions 官方机器人身份）
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # 把 profile 文件夹下所有 .svg 文件加入暂存区
+          git add profile/*.svg
+
+          # 提交更改：
+          # || exit 0 的意思是：如果今天的数据和昨天完全一样、没有文件变动导致 commit 失败，
+          # 也直接正常退出，避免工作流显示红色报错
+          git commit -m "Update README cards" || exit 0
+
+          # 把提交推送到远程仓库
+          git push
