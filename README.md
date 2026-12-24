@@ -51,7 +51,7 @@
 
 | GitHub 综合统计 | 常用语言 |
 | :---: | :---: |
-| ![GitHub Stats](https://ghstats.dev/api/card?username=CodeSnailss&theme=tokyonight) | ![Top Langs](https://ghstats.dev/api/langs?username=CodeSnailss&theme=tokyonight&layout=bar) |
+| ![GitHub Stats](./profile/stats.svg) | ![Top Langs](./profile/top-langs.svg) |
 
 **额外统计**（连续贡献、活动微线图）：
 <p align="center">
