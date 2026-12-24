@@ -17,7 +17,7 @@
 - 🌱 **近期兴趣**：**全栈开发**、**Web 性能优化**、**Serverless** 和 **Docker**。
 - 👯 **寻找合作**：开源项目贡献 或 公益技术项目。
 - 💬 **欢迎交流**：Python/Flask 后端、Java Spring、C++ 算法、Vue/React 前端。
-- 📫 **联系我**：`fhddlh13@gmail.com` | [个人博客](https://blog.20020407.xyz/)
+- 📫 **联系我**：`fhddlh13@outlook.com` | [个人博客](https://blog.20020407.xyz/)
 - ⚡ **有趣的事**：每天 3 杯咖啡，却依然热爱睡午觉 ☕😴
 
 ---
