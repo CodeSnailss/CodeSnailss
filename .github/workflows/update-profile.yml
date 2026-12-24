@@ -1,0 +1,80 @@
+name: Update Profile Assets
+
+on:
+  schedule:
+    # 每天 UTC 1:00（北京时间 9:00）运行一次
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+# 防止定时任务和手动触发同时跑，导致推送冲突
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # 拉取 main 分支上的 workflow 和 README（此时 output 分支还没检出）
+      - uses: actions/checkout@v4
+
+      # 1. 综合统计
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight
+          path: dist/profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 2. 常用语言
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=tokyonight
+          path: dist/profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 3. 连续贡献
+      - name: Generate streak
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: user=${{ github.repository_owner }}&theme=tokyonight&disable_animations=true
+          path: dist/profile/streak.svg
+
+      # 4. 贪吃蛇（暗色）
+      - name: Generate snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/profile/github-snake-dark.svg?palette=github-dark
+
+      # 5. 活动图 / 贡献可视化
+      # 注意：不同 Action 输出参数名不同，这里统一让它们输出到 dist/profile/
+      # 若某个 Action 不支持自定义路径，需要按其文档先输出再 mv 到 dist/profile/
+      - name: Generate activity graph
+        uses: maurodesouza/github-readme-activity-graph-action@v1
+        with:
+          username: ${{ github.repository_owner }}
+          options: "theme=github-dark&area=true&hide_border=true"
+          output_path: dist/profile/activity-graph.svg
+
+      - name: Generate contribution visualizer
+        uses: subin-shk/github-contribution-visualizer@v1
+        with:
+          options: "style=mountains&range=90d&season=auto"
+          output: dist/profile/contribution-world.svg
+
+      # 6. 一次性推送到 output 分支
+      - name: Deploy to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
